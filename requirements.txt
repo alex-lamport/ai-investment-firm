@@ -1,0 +1,7 @@
+# λ AI Investment Firm — Dependencies
+flask>=3.0
+flask-cors>=4.0
+yfinance>=0.2.30
+requests>=2.31
+fredapi>=0.5.0
+numpy>=1.24

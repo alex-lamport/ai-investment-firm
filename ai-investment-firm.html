@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>λ Forensics — AI Investment Firm</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: #16161f;
+  --bg-card-hover: #1c1c28;
+  --gold: #c9a84c;
+  --gold-light: #e4c76b;
+  --gold-dim: #8a7234;
+  --gold-glow: rgba(201, 168, 76, 0.15);
+  --gold-glow-strong: rgba(201, 168, 76, 0.3);
+  --text-primary: #e8e4dc;
+  --text-secondary: #9a968e;
+  --text-dim: #5a5750;
+  --border: #2a2a35;
+  --border-gold: rgba(201, 168, 76, 0.25);
+  --red: #c94c4c;
+  --green: #4cc98a;
+  --blue: #4c8ac9;
+  --purple: #8a4cc9;
+  --cyan: #4cc9c9;
+  --orange: #c97a4c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Source Serif 4', Georgia, serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* === NOISE OVERLAY === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* === HEADER === */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lambda {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.brand-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.lang-toggle {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--bg-primary);
+}
+
+.lang-btn:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+/* === HERO === */
+.hero {
+  padding: 8rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-lambda {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 60px var(--gold-glow-strong);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.hero-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+
+.hero-desc {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* === MAIN CONTAINER === */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+/* === SECTION === */
+.section {
+  margin-bottom: 4rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  min-width: 2rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+/* === AGENT CARDS === */
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) { .agents-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .agents-grid { grid-template-columns: 1fr; } }
+
+.agent-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.agent-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--agent-color, var(--gold));
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.agent-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.agent-card:hover::before { opacity: 1; }
+
+.agent-greek {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--agent-color, var(--gold));
+  margin-bottom: 0.25rem;
+}
+
+.agent-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.agent-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.agent-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, margin 0.3s ease;
+}
+
+.agent-card.expanded .agent-details {
+  max-height: 500px;
+  margin-top: 1rem;
+}
+
+.agent-detail-section {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.detail-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 0.4rem;
+}
+
+.detail-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.detail-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.metric-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+/* === NETWORK GRAPH === */
+.network-container {
+  position: relative;
+  width: 100%;
+  padding-top: 1rem;
+}
+
+.network-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.network-svg .edge {
+  stroke: var(--border);
+  stroke-width: 1;
+  opacity: 0.3;
+  transition: all 0.4s ease;
+}
+
+.network-svg .edge-feedback {
+  stroke: var(--gold-dim);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.2;
+  transition: all 0.4s ease;
+}
+
+.network-svg .node-circle {
+  fill: var(--bg-primary);
+  stroke-width: 2;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.network-svg .node-circle:hover {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.network-svg .node-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  fill: currentColor;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.network-svg .node-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  fill: var(--text-dim);
+  text-anchor: middle;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.network-svg.agent-hover .edge { opacity: 0.06; }
+.network-svg.agent-hover .edge-feedback { opacity: 0.06; }
+.network-svg.agent-hover .edge.highlight { opacity: 0.8; stroke-width: 1.5; }
+.network-svg.agent-hover .edge-feedback.highlight { opacity: 0.6; stroke-width: 1.5; }
+.network-svg.agent-hover .node-circle { opacity: 0.2; }
+.network-svg.agent-hover .node-circle.highlight { opacity: 1; }
+.network-svg.agent-hover .node-label.dimmed { opacity: 0.2; }
+.network-svg.agent-hover .node-name.dimmed { opacity: 0.2; }
+
+/* Event types legend */
+.event-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.event-line-solid {
+  width: 24px;
+  height: 2px;
+  background: var(--text-dim);
+}
+
+.event-line-dashed {
+  width: 24px;
+  height: 0;
+  border-top: 2px dashed var(--gold-dim);
+}
+
+.event-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* Feedback loops section */
+.loops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 700px) { .loops-grid { grid-template-columns: 1fr; } }
+
+.loop-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  border-left: 3px solid var(--gold-dim);
+  transition: all 0.3s ease;
+}
+
+.loop-card:hover {
+  border-left-color: var(--gold);
+  background: var(--bg-card-hover);
+}
+
+.loop-trigger {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.loop-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.loop-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.loop-flow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--gold-dim);
+  margin-top: 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+/* Architecture principle cards */
+.principles-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 700px) { .principles-row { grid-template-columns: 1fr; } }
+
+.principle-card {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+}
+
+.principle-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--gold);
+}
+
+.principle-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.principle-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* === REPORTS TABLE === */
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.reports-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.reports-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.reports-table tr:hover td {
+  background: var(--bg-card);
+}
+
+.report-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.freq-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+.freq-daily { background: rgba(76, 201, 138, 0.1); color: var(--green); border: 1px solid rgba(76, 201, 138, 0.2); }
+.freq-event { background: rgba(201, 168, 76, 0.1); color: var(--gold); border: 1px solid rgba(201, 168, 76, 0.2); }
+.freq-weekly { background: rgba(76, 138, 201, 0.1); color: var(--blue); border: 1px solid rgba(76, 138, 201, 0.2); }
+.freq-monthly { background: rgba(138, 76, 201, 0.1); color: var(--purple); border: 1px solid rgba(138, 76, 201, 0.2); }
+.freq-quarterly { background: rgba(201, 122, 76, 0.1); color: var(--orange); border: 1px solid rgba(201, 122, 76, 0.2); }
+
+/* === MEETINGS === */
+.meetings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 700px) { .meetings-grid { grid-template-columns: 1fr; } }
+
+.meeting-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.meeting-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-1px);
+}
+
+.meeting-freq {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.meeting-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.meeting-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.meeting-participants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.participant-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 2px;
+  background: var(--gold-glow);
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+
+.meeting-output {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.meeting-card.expanded .meeting-output {
+  max-height: 300px;
+  margin-top: 1rem;
+}
+
+.output-section {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.output-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 0.3rem;
+}
+
+.output-text {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* === DASHBOARD PREVIEW === */
+.dashboard-preview {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dash-toolbar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.dash-tab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.2rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.dash-tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.dash-tab:hover:not(.active) {
+  color: var(--text-secondary);
+}
+
+.dash-content {
+  padding: 1.5rem;
+  min-height: 200px;
+}
+
+.dash-panel { display: none; }
+.dash-panel.active { display: block; }
+
+.dash-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 700px) { .dash-stat-row { grid-template-columns: repeat(2, 1fr); } }
+
+.dash-stat {
+  text-align: center;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.dash-stat-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.dash-stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 0.2rem;
+}
+
+.yield-chart {
+  width: 100%;
+  height: 120px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.yield-chart canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* === TECH STACK === */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.stack-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.stack-icon {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+  min-width: 24px;
+}
+
+.stack-name {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.stack-note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--text-dim);
+}
+
+/* === FOOTER === */
+.footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 4rem;
+}
+
+.footer-lambda {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--gold-dim);
+  margin-bottom: 0.5rem;
+}
+
+.footer-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.section:nth-child(1) .animate-in { animation-delay: 0.1s; }
+.section:nth-child(2) .animate-in { animation-delay: 0.15s; }
+.section:nth-child(3) .animate-in { animation-delay: 0.2s; }
+.section:nth-child(4) .animate-in { animation-delay: 0.25s; }
+
+/* === CODENAME BAR === */
+.codename-bar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.codename-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.codename-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.codename-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+}
+
+/* Pipeline wrapper - removed, replaced by network */
+
+/* === HIERARCHY === */
+.hierarchy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 2.5rem;
+}
+
+.hierarchy-level {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  transition: all 0.3s ease;
+}
+
+.hierarchy-level:hover {
+  border-color: var(--border-gold);
+  background: var(--bg-card-hover);
+}
+
+.hierarchy-level.founder {
+  border-color: var(--gold-dim);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(201, 168, 76, 0.06) 100%);
+}
+
+.hierarchy-level.ceo {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.hierarchy-connector {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  position: relative;
+}
+
+.hierarchy-connector::after {
+  content: '▼';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.45rem;
+  color: var(--text-dim);
+}
+
+.hierarchy-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  min-width: 40px;
+  text-align: center;
+}
+
+.hierarchy-info {
+  flex: 1;
+}
+
+.hierarchy-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.hierarchy-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.hierarchy-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hierarchy-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.badge-human {
+  background: rgba(201, 168, 76, 0.15);
+  color: var(--gold);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+}
+
+.badge-ai {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hierarchy-agents-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Philosophy sources */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.philosophy-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.philosophy-icon {
+  font-size: 0.9rem;
+  min-width: 20px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-brand">
+    <span class="lambda">λ</span>
+    <span class="brand-text">Forensics</span>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="it" onclick="setLang('it')">IT</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-lambda">λ</div>
+  <h1 data-en="AI Investment Firm" data-it="AI Investment Firm">AI Investment Firm</h1>
+  <p class="hero-sub" data-en="Event-Driven Multi-Agent System" data-it="Sistema Multi-Agente Event-Driven">Event-Driven Multi-Agent System</p>
+  <p class="hero-desc" data-en="A fully autonomous AI system that simulates an investment firm — 9 specialized agents that debate, challenge each other, self-correct, and produce real corporate reports. No linear pipeline. Parallel, reactive, self-correcting — like a real firm." data-it="Un sistema AI completamente autonomo che simula una società di investimento — 9 agenti specializzati che dibattono, si contestano a vicenda, si auto-correggono e producono veri report aziendali. Nessuna pipeline lineare. Parallelo, reattivo, auto-correttivo — come una vera firm."></p>
+</section>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- STATUS BAR -->
+<div class="codename-bar">
+  <div class="codename-item">
+    <span class="codename-label" data-en="Codename" data-it="Nome in codice">Codename</span>
+    <span class="codename-value">KAORA Phase 5</span>
+  </div>
+  <div class="codename-item">
+    <span class="codename-label" data-en="Agents" data-it="Agenti">Agents</span>
+    <span class="codename-value">9 + CEO + Founder</span>
+  </div>
+  <div class="codename-item">
+    <span class="codename-label" data-en="Stack" data-it="Stack">Stack</span>
+    <span class="codename-value">Python + Claude API</span>
+  </div>
+  <div class="codename-item">
+    <span class="codename-label" data-en="Est. API cost" data-it="Costo API stim.">Est. API cost</span>
+    <span class="codename-value">~€5/mo</span>
+  </div>
+  <div class="codename-item">
+    <span class="codename-label">Status</span>
+    <span class="codename-value" data-en="Architecture" data-it="Architettura">Architecture</span>
+  </div>
+</div>
+
+<!-- SECTION 01: COMMAND STRUCTURE -->
+<section class="section">
+  <div class="section-header animate-in">
+    <span class="section-number">01</span>
+    <h2 class="section-title" data-en="Command Structure" data-it="Struttura di Comando"></h2>
+  </div>
+
+  <div class="hierarchy animate-in">
+    <!-- FOUNDER -->
+    <div class="hierarchy-level founder">
+      <div class="hierarchy-icon" style="color: var(--gold);">◆</div>
+      <div class="hierarchy-info">
+        <div class="hierarchy-role" style="color: var(--gold);">Founder</div>
+        <div class="hierarchy-name" data-en="Manual Override — Human in the Loop" data-it="Override Manuale — Umano nel Sistema">Manual Override — Human in the Loop</div>
+        <div class="hierarchy-desc" data-en="Can halt any process at any time. Sets strategic direction. Approves or overrides the CEO. The only entity with kill switch authority over the entire system." data-it="Può fermare qualsiasi processo in qualsiasi momento. Imposta la direzione strategica. Approva o fa override al CEO. L'unica entità con autorità di kill switch sull'intero sistema."></div>
+      </div>
+      <span class="hierarchy-badge badge-human">HUMAN</span>
+    </div>
+
+    <div class="hierarchy-connector"></div>
+
+    <!-- CEO -->
+    <div class="hierarchy-level ceo">
+      <div class="hierarchy-icon" style="color: #fff;">Ω</div>
+      <div class="hierarchy-info">
+        <div class="hierarchy-role" style="color: #fff;">Ω Omega — CEO</div>
+        <div class="hierarchy-name" data-en="Chief Executive Officer — AI Orchestrator" data-it="Chief Executive Officer — Orchestratore AI">Chief Executive Officer — AI Orchestrator</div>
+        <div class="hierarchy-desc" data-en="Coordinates all 9 agents. Resolves conflicts. Ensures every decision aligns with the Founder's investment philosophy. Trained on the Founder's books, manifesto, and risk principles. The Founder's decisional clone." data-it="Coordina tutti i 9 agenti. Risolve i conflitti. Assicura che ogni decisione sia allineata alla filosofia d'investimento del Founder. Addestrato sui libri, il manifesto e i principi di rischio del Founder. Il clone decisionale del Founder."></div>
+      </div>
+      <span class="hierarchy-badge badge-ai">AI AGENT</span>
+    </div>
+
+    <div class="hierarchy-connector"></div>
+
+    <!-- Agents label -->
+    <div class="hierarchy-agents-label" data-en="↓ 9 operational agents ↓" data-it="↓ 9 agenti operativi ↓">↓ 9 operational agents ↓</div>
+  </div>
+
+  <!-- Omega Details -->
+  <div class="animate-in" style="margin-top: 1.5rem;">
+    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.5rem;"
+        data-en="Omega's Knowledge Base — Your Philosophy" data-it="Base di Conoscenza di Omega — La Tua Filosofia"></h3>
+    <p style="color: var(--text-dim); font-size: 0.8rem; margin-bottom: 1rem;"
+       data-en="Omega is trained on your personal investment philosophy. It reads your books, absorbs your principles, and applies them as decision filters across the entire system. Every agent's output is validated against your worldview."
+       data-it="Omega è addestrato sulla tua filosofia d'investimento personale. Legge i tuoi libri, assorbe i tuoi principi, e li applica come filtri decisionali su tutto il sistema. L'output di ogni agente è validato contro la tua visione del mondo."></p>
+
+    <div class="philosophy-grid">
+      <div class="philosophy-item">
+        <span class="philosophy-icon">📕</span>
+        <span data-en="Your investment books" data-it="I tuoi libri di investimento">Your investment books</span>
+      </div>
+      <div class="philosophy-item">
+        <span class="philosophy-icon">📜</span>
+        <span data-en="Manifesto & risk philosophy" data-it="Manifesto e filosofia del rischio">Manifesto & risk philosophy</span>
+      </div>
+      <div class="philosophy-item">
+        <span class="philosophy-icon">⚖️</span>
+        <span data-en="Epistemology framework" data-it="Framework epistemologico">Epistemology framework</span>
+      </div>
+      <div class="philosophy-item">
+        <span class="philosophy-icon">🔒</span>
+        <span data-en="Risk tolerance rules" data-it="Regole tolleranza rischio">Risk tolerance rules</span>
+      </div>
+      <div class="philosophy-item">
+        <span class="philosophy-icon">🧭</span>
+        <span data-en="Investment principles" data-it="Principi d'investimento">Investment principles</span>
+      </div>
+      <div class="philosophy-item">
+        <span class="philosophy-icon">📊</span>
+        <span data-en="Historical decisions log" data-it="Log decisioni storiche">Historical decisions log</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Founder Controls -->
+  <div class="animate-in" style="margin-top: 2rem;">
+    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.5rem;"
+        data-en="Founder Controls" data-it="Controlli del Founder"></h3>
+
+    <div class="loops-grid">
+      <div class="loop-card" style="border-left-color: var(--red);">
+        <div class="loop-trigger" style="color: var(--red);" data-en="Emergency" data-it="Emergenza">Emergency</div>
+        <div class="loop-name" data-en="Kill Switch" data-it="Kill Switch">Kill Switch</div>
+        <div class="loop-desc" data-en="Immediately halts all agent activity. No trade is executed, no position is modified. The system freezes until the Founder manually releases it." data-it="Ferma immediatamente tutta l'attività degli agenti. Nessun trade è eseguito, nessuna posizione è modificata. Il sistema si congela finché il Founder non lo rilascia manualmente."></div>
+      </div>
+
+      <div class="loop-card" style="border-left-color: var(--gold);">
+        <div class="loop-trigger" style="color: var(--gold);" data-en="Strategic" data-it="Strategico">Strategic</div>
+        <div class="loop-name" data-en="CEO Override" data-it="Override del CEO">CEO Override</div>
+        <div class="loop-desc" data-en="The Founder can override any Omega decision, update the philosophy files, adjust risk parameters, or force a specific action that Omega would not take on its own." data-it="Il Founder può fare override su qualsiasi decisione di Omega, aggiornare i file di filosofia, regolare i parametri di rischio, o forzare un'azione specifica che Omega non prenderebbe da solo."></div>
+      </div>
+
+      <div class="loop-card" style="border-left-color: var(--cyan);">
+        <div class="loop-trigger" style="color: var(--cyan);" data-en="Operational" data-it="Operativo">Operational</div>
+        <div class="loop-name" data-en="Selective Pause" data-it="Pausa Selettiva">Selective Pause</div>
+        <div class="loop-desc" data-en="Pause or resume individual agents without affecting the rest. Useful for debugging, recalibrating a single agent, or temporarily removing one from the decision loop." data-it="Metti in pausa o riprendi singoli agenti senza impattare il resto. Utile per debug, ricalibrare un singolo agente, o rimuoverlo temporaneamente dal ciclo decisionale."></div>
+      </div>
+
+      <div class="loop-card" style="border-left-color: var(--green);">
+        <div class="loop-trigger" style="color: var(--green);" data-en="Evolution" data-it="Evoluzione">Evolution</div>
+        <div class="loop-name" data-en="Philosophy Update" data-it="Aggiornamento Filosofia">Philosophy Update</div>
+        <div class="loop-desc" data-en="Upload new books, revise the manifesto, add new principles. Omega absorbs the changes and all agents recalibrate. The system evolves as the Founder grows." data-it="Carica nuovi libri, rivedi il manifesto, aggiungi nuovi principi. Omega assorbe i cambiamenti e tutti gli agenti si ricalibrano. Il sistema evolve man mano che il Founder cresce."></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: AGENTS -->
+<section class="section">
+  <div class="section-header animate-in">
+    <span class="section-number">02</span>
+    <h2 class="section-title" data-en="The Nine Agents" data-it="I Nove Agenti"></h2>
+  </div>
+
+  <div class="agents-grid animate-in">
+
+    <div class="agent-card" style="--agent-color: #c9a84c;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Α — Alpha</div>
+      <div class="agent-role" data-en="Stock Picker" data-it="Stock Picker">Stock Picker</div>
+      <div class="agent-desc" data-en="Scans the market and selects candidate stocks for analysis. The entry point of every investment decision." data-it="Scansiona il mercato e seleziona i titoli candidati per l'analisi. Il punto d'ingresso di ogni decisione di investimento."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Data Sources" data-it="Fonti Dati">Data Sources</div>
+          <div class="detail-text" data-en="yfinance API — price history, volume, sector classification, market cap, momentum indicators" data-it="yfinance API — storico prezzi, volumi, classificazione settoriale, capitalizzazione, indicatori di momentum"></div>
+          <div class="detail-label" data-en="Performance Metrics" data-it="Metriche Performance">Performance Metrics</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Pick accuracy %</span>
+            <span class="metric-tag">Avg return / pick</span>
+            <span class="metric-tag">Hit rate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card" style="--agent-color: #4cc98a;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Β — Beta</div>
+      <div class="agent-role" data-en="Analyst" data-it="Analista">Analyst</div>
+      <div class="agent-desc" data-en="Performs deep fundamental analysis on Alpha's picks — P/E, revenue growth, margins, debt ratios, competitive positioning." data-it="Esegue analisi fondamentale approfondita sui titoli di Alpha — P/E, crescita ricavi, margini, rapporto debito, posizionamento competitivo."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Analysis Framework" data-it="Framework di Analisi">Analysis Framework</div>
+          <div class="detail-text" data-en="DCF modeling, comparable analysis, quality scoring (1-10), bull/bear case generation, target price estimation" data-it="Modellazione DCF, analisi comparabili, scoring qualità (1-10), generazione scenari bull/bear, stima target price"></div>
+          <div class="detail-label" data-en="Performance Metrics" data-it="Metriche Performance">Performance Metrics</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Analysis accuracy</span>
+            <span class="metric-tag">Target price delta</span>
+            <span class="metric-tag">Score calibration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card" style="--agent-color: #4c8ac9;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Ζ — Zeta</div>
+      <div class="agent-role" data-en="Macro Sentinel" data-it="Sentinella Macro">Macro Sentinel</div>
+      <div class="agent-desc" data-en="Monitors the macroeconomic environment — interest rates, inflation, GDP, VIX. Sets the weather for all other agents." data-it="Monitora l'ambiente macroeconomico — tassi d'interesse, inflazione, PIL, VIX. Definisce il meteo per tutti gli altri agenti."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Key Indicators" data-it="Indicatori Chiave">Key Indicators</div>
+          <div class="detail-text" data-en="Fed funds rate, CPI/PCE, unemployment, GDP growth, yield curve, VIX, DXY, credit spreads" data-it="Tasso Fed, CPI/PCE, disoccupazione, crescita PIL, curva dei rendimenti, VIX, DXY, spread creditizi"></div>
+          <div class="detail-label" data-en="Performance Metrics" data-it="Metriche Performance">Performance Metrics</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Regime accuracy</span>
+            <span class="metric-tag">Signal timeliness</span>
+            <span class="metric-tag">False alarm rate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card" style="--agent-color: #c94c8a;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Η — Eta</div>
+      <div class="agent-role" data-en="Sentiment Analyst" data-it="Analista Sentiment">Sentiment Analyst</div>
+      <div class="agent-desc" data-en="Captures the irrational side of markets — news flow, earnings sentiment, Fear & Greed index, narrative shifts." data-it="Cattura il lato irrazionale dei mercati — flusso news, sentiment sugli utili, indice Fear & Greed, cambi di narrativa."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Data Sources" data-it="Fonti Dati">Data Sources</div>
+          <div class="detail-text" data-en="NewsAPI, Fear & Greed Index, earnings call transcripts (free sources), social sentiment aggregators" data-it="NewsAPI, Fear & Greed Index, trascrizioni earnings call (fonti gratuite), aggregatori di sentiment social"></div>
+          <div class="detail-label" data-en="Performance Metrics" data-it="Metriche Performance">Performance Metrics</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Sentiment accuracy</span>
+            <span class="metric-tag">Narrative lead time</span>
+            <span class="metric-tag">Contrarian signal value</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card" style="--agent-color: #8a4cc9;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Γ — Gamma</div>
+      <div class="agent-role" data-en="Strategist" data-it="Stratega">Strategist</div>
+      <div class="agent-desc" data-en="Synthesizes all inputs into a coherent investment strategy — sector allocation, growth vs value stance, risk appetite." data-it="Sintetizza tutti gli input in una strategia d'investimento coerente — allocazione settoriale, stance growth vs value, appetito per il rischio."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Strategic Framework" data-it="Framework Strategico">Strategic Framework</div>
+          <div class="detail-text" data-en="Regime-based allocation, sector rotation signals, growth/value/quality factor tilts, conviction weighting" data-it="Allocazione basata su regime, segnali di rotazione settoriale, inclinazioni growth/value/quality, ponderazione per convinzione"></div>
+          <div class="detail-label" data-en="Performance Metrics" data-it="Metriche Performance">Performance Metrics</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Strategy coherence</span>
+            <span class="metric-tag">Regime adaptation speed</span>
+            <span class="metric-tag">Alpha generated</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card" style="--agent-color: #4cc9c9;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Θ — Theta</div>
+      <div class="agent-role" data-en="Portfolio Allocator" data-it="Allocatore di Portafoglio">Portfolio Allocator</div>
+      <div class="agent-desc" data-en="Decides position sizing, diversification, correlation management, and portfolio rebalancing. Turns strategy into numbers." data-it="Decide il dimensionamento delle posizioni, la diversificazione, la gestione delle correlazioni e il ribilanciamento. Trasforma la strategia in numeri."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Allocation Logic" data-it="Logica di Allocazione">Allocation Logic</div>
+          <div class="detail-text" data-en="Kelly criterion (fractional), correlation matrix, max sector exposure, position size limits, rebalancing triggers" data-it="Criterio di Kelly (frazionario), matrice di correlazione, esposizione settoriale massima, limiti dimensione posizione, trigger di ribilanciamento"></div>
+          <div class="detail-label" data-en="Performance Metrics" data-it="Metriche Performance">Performance Metrics</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Sharpe ratio</span>
+            <span class="metric-tag">Max drawdown</span>
+            <span class="metric-tag">Diversification score</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card" style="--agent-color: #c94c4c;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Δ — Delta</div>
+      <div class="agent-role" data-en="Risk Manager" data-it="Risk Manager">Risk Manager</div>
+      <div class="agent-desc" data-en="The final gatekeeper. Approves, blocks, or scales down every investment decision. Has absolute veto power." data-it="Il guardiano finale. Approva, blocca o ridimensiona ogni decisione d'investimento. Ha potere di veto assoluto."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Risk Framework" data-it="Framework di Rischio">Risk Framework</div>
+          <div class="detail-text" data-en="VaR analysis, stress testing, drawdown limits, concentration risk, tail risk scenarios, portfolio-level risk budget" data-it="Analisi VaR, stress test, limiti di drawdown, rischio concentrazione, scenari di rischio di coda, budget di rischio a livello portafoglio"></div>
+          <div class="detail-label" data-en="Performance Metrics" data-it="Metriche Performance">Performance Metrics</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Block accuracy</span>
+            <span class="metric-tag">Override quality</span>
+            <span class="metric-tag">Risk-adjusted return</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card" style="--agent-color: #c97a4c;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Ε — Epsilon</div>
+      <div class="agent-role" data-en="Market Simulator" data-it="Simulatore di Mercato">Market Simulator</div>
+      <div class="agent-desc" data-en="Backtests strategies against historical periods — 2008 crash, COVID 2020, 2021 bull run — and generates synthetic stress scenarios." data-it="Esegue backtesting delle strategie su periodi storici — crash 2008, COVID 2020, bull run 2021 — e genera scenari di stress sintetici."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Simulation Modes" data-it="Modalità di Simulazione">Simulation Modes</div>
+          <div class="detail-text" data-en="Historical replay (exact market data), Monte Carlo scenarios, custom shock injection, regime-specific testing" data-it="Replay storico (dati di mercato esatti), scenari Monte Carlo, iniezione di shock personalizzati, testing per regime specifico"></div>
+          <div class="detail-label" data-en="Performance Metrics" data-it="Metriche Performance">Performance Metrics</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Backtest reliability</span>
+            <span class="metric-tag">Scenario coverage</span>
+            <span class="metric-tag">Prediction calibration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card" style="--agent-color: #e4c76b;" onclick="toggleAgent(this)">
+      <div class="agent-greek">Ι — Iota</div>
+      <div class="agent-role" data-en="Auditor" data-it="Auditor">Auditor</div>
+      <div class="agent-desc" data-en="Records every decision, every debate, every override. The institutional memory. Produces meeting minutes, audit trails, and compliance reports." data-it="Registra ogni decisione, ogni dibattito, ogni override. La memoria istituzionale. Produce verbali delle riunioni, audit trail e report di conformità."></div>
+      <div class="agent-details">
+        <div class="agent-detail-section">
+          <div class="detail-label" data-en="Audit Scope" data-it="Ambito di Audit">Audit Scope</div>
+          <div class="detail-text" data-en="Decision logs, agent performance attribution, meeting transcripts, compliance checks, historical decision quality scoring" data-it="Log decisioni, attribuzione performance agenti, trascrizioni riunioni, controlli di conformità, scoring qualità decisioni storiche"></div>
+          <div class="detail-label" data-en="Output Types" data-it="Tipi di Output">Output Types</div>
+          <div class="detail-metrics">
+            <span class="metric-tag">Meeting minutes</span>
+            <span class="metric-tag">Audit trail</span>
+            <span class="metric-tag">Agent scorecards</span>
+            <span class="metric-tag">Decision logs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 03: ARCHITECTURE -->
+<section class="section">
+  <div class="section-header animate-in">
+    <span class="section-number">03</span>
+    <h2 class="section-title" data-en="Agent Network — Event-Driven Architecture" data-it="Rete Agenti — Architettura Event-Driven"></h2>
+  </div>
+
+  <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; max-width: 700px;" class="animate-in"
+     data-en="No linear pipeline. Agents communicate freely — any agent can trigger a re-evaluation, challenge another's analysis, or escalate a risk. Like a real investment firm: parallel, reactive, self-correcting."
+     data-it="Nessuna pipeline lineare. Gli agenti comunicano liberamente — qualsiasi agente può innescare una rivalutazione, contestare l'analisi di un altro o escalare un rischio. Come una vera società di investimento: parallela, reattiva, auto-correttiva.">
+  </p>
+
+  <!-- Architecture Principles -->
+  <div class="principles-row animate-in">
+    <div class="principle-card">
+      <div class="principle-icon">⟲</div>
+      <div class="principle-name" data-en="Event-Driven" data-it="Event-Driven">Event-Driven</div>
+      <div class="principle-desc" data-en="Agents react to events, not sequence. A macro shift triggers parallel re-evaluation across all agents." data-it="Gli agenti reagiscono a eventi, non a sequenze. Un cambio macro innesca rivalutazione parallela su tutti gli agenti."></div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-icon">⥁</div>
+      <div class="principle-name" data-en="Feedback Loops" data-it="Cicli di Feedback">Feedback Loops</div>
+      <div class="principle-desc" data-en="If Delta blocks a trade, Alpha and Beta are notified and can revise. Errors propagate corrections, not failures." data-it="Se Delta blocca un trade, Alpha e Beta vengono notificati e possono rivedere. Gli errori propagano correzioni, non fallimenti."></div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-icon">◈</div>
+      <div class="principle-name" data-en="Shared Memory" data-it="Memoria Condivisa">Shared Memory</div>
+      <div class="principle-desc" data-en="All agents read and write to a shared state. No agent operates in isolation — decisions reflect the full picture." data-it="Tutti gli agenti leggono e scrivono su uno stato condiviso. Nessun agente opera in isolamento — le decisioni riflettono il quadro completo."></div>
+    </div>
+  </div>
+
+  <!-- SVG Network Graph -->
+  <div class="network-container animate-in">
+    <svg class="network-svg" id="networkGraph" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+      <!-- Edges: Omega (CEO) to all agents -->
+      <g class="edges-omega">
+        <line class="edge" data-agents="omega,alpha" x1="400" y1="130" x2="100" y2="260" style="stroke: rgba(255,255,255,0.08);"/>
+        <line class="edge" data-agents="omega,beta" x1="400" y1="130" x2="250" y2="190" style="stroke: rgba(255,255,255,0.08);"/>
+        <line class="edge" data-agents="omega,zeta" x1="400" y1="130" x2="180" y2="400" style="stroke: rgba(255,255,255,0.08);"/>
+        <line class="edge" data-agents="omega,eta" x1="400" y1="130" x2="80" y2="400" style="stroke: rgba(255,255,255,0.08);"/>
+        <line class="edge" data-agents="omega,gamma" x1="400" y1="130" x2="400" y2="310" style="stroke: rgba(255,255,255,0.08);"/>
+        <line class="edge" data-agents="omega,theta" x1="400" y1="130" x2="520" y2="400" style="stroke: rgba(255,255,255,0.08);"/>
+        <line class="edge" data-agents="omega,delta" x1="400" y1="130" x2="580" y2="220" style="stroke: rgba(255,255,255,0.08);"/>
+        <line class="edge" data-agents="omega,epsilon" x1="400" y1="130" x2="700" y2="310" style="stroke: rgba(255,255,255,0.08);"/>
+        <line class="edge" data-agents="omega,iota" x1="400" y1="130" x2="700" y2="460" style="stroke: rgba(255,255,255,0.08);"/>
+      </g>
+
+      <!-- Edges: primary interactions (solid) -->
+      <g class="edges-primary">
+        <line class="edge" data-agents="alpha,beta" x1="100" y1="260" x2="250" y2="190"/>
+        <line class="edge" data-agents="alpha,gamma" x1="100" y1="260" x2="400" y2="310"/>
+        <line class="edge" data-agents="beta,gamma" x1="250" y1="190" x2="400" y2="310"/>
+        <line class="edge" data-agents="beta,delta" x1="250" y1="190" x2="580" y2="220"/>
+        <line class="edge" data-agents="beta,theta" x1="250" y1="190" x2="520" y2="400"/>
+        <line class="edge" data-agents="zeta,gamma" x1="180" y1="400" x2="400" y2="310"/>
+        <line class="edge" data-agents="zeta,delta" x1="180" y1="400" x2="580" y2="220"/>
+        <line class="edge" data-agents="zeta,eta" x1="180" y1="400" x2="80" y2="400"/>
+        <line class="edge" data-agents="zeta,alpha" x1="180" y1="400" x2="100" y2="260"/>
+        <line class="edge" data-agents="eta,gamma" x1="80" y1="400" x2="400" y2="310"/>
+        <line class="edge" data-agents="eta,alpha" x1="80" y1="400" x2="100" y2="260"/>
+        <line class="edge" data-agents="gamma,theta" x1="400" y1="310" x2="520" y2="400"/>
+        <line class="edge" data-agents="gamma,delta" x1="400" y1="310" x2="580" y2="220"/>
+        <line class="edge" data-agents="theta,delta" x1="520" y1="400" x2="580" y2="220"/>
+        <line class="edge" data-agents="delta,epsilon" x1="580" y1="220" x2="700" y2="310"/>
+        <line class="edge" data-agents="iota,delta" x1="700" y1="460" x2="580" y2="220"/>
+        <line class="edge" data-agents="iota,gamma" x1="700" y1="460" x2="400" y2="310"/>
+        <line class="edge" data-agents="iota,epsilon" x1="700" y1="460" x2="700" y2="310"/>
+      </g>
+
+      <!-- Edges: feedback loops (dashed) -->
+      <g class="edges-feedback">
+        <line class="edge-feedback" data-agents="delta,alpha" x1="580" y1="220" x2="100" y2="260"/>
+        <line class="edge-feedback" data-agents="delta,beta" x1="580" y1="220" x2="250" y2="190"/>
+        <line class="edge-feedback" data-agents="delta,gamma" x1="580" y1="220" x2="400" y2="310"/>
+        <line class="edge-feedback" data-agents="epsilon,gamma" x1="700" y1="310" x2="400" y2="310"/>
+        <line class="edge-feedback" data-agents="epsilon,theta" x1="700" y1="310" x2="520" y2="400"/>
+        <line class="edge-feedback" data-agents="zeta,delta" x1="180" y1="400" x2="580" y2="220"/>
+        <line class="edge-feedback" data-agents="iota,alpha" x1="700" y1="460" x2="100" y2="260"/>
+        <line class="edge-feedback" data-agents="iota,omega" x1="700" y1="460" x2="400" y2="130"/>
+      </g>
+
+      <!-- Founder → Omega connection -->
+      <line x1="400" y1="55" x2="400" y2="105" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.5"/>
+
+      <!-- FOUNDER node -->
+      <g class="node" data-agent="founder">
+        <rect class="node-circle" x="382" y="28" width="36" height="36" rx="4"
+              stroke="#c9a84c" style="color: #c9a84c" transform="rotate(45, 400, 46)"
+              onmouseenter="highlightAgent('founder')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="400" y="48" style="color: #c9a84c" fill="#c9a84c" font-size="10">◆</text>
+        <text class="node-name" x="400" y="82">FOUNDER</text>
+      </g>
+
+      <!-- OMEGA node (CEO) - larger, center top -->
+      <g class="node" data-agent="omega">
+        <circle class="node-circle" cx="400" cy="130" r="30" stroke="#ffffff" stroke-width="1.5" style="color: #ffffff"
+                onmouseenter="highlightAgent('omega')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="400" y="130" style="color: #ffffff" fill="#ffffff" font-size="16">Ω</text>
+        <text class="node-name" x="400" y="172" fill="#999">CEO</text>
+      </g>
+
+      <!-- Agent nodes -->
+      <g class="node" data-agent="alpha">
+        <circle class="node-circle" cx="100" cy="260" r="24" stroke="#c9a84c" style="color: #c9a84c"
+                onmouseenter="highlightAgent('alpha')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="100" y="260" style="color: #c9a84c" fill="#c9a84c">Α</text>
+        <text class="node-name" x="100" y="296">STOCK PICKER</text>
+      </g>
+
+      <g class="node" data-agent="beta">
+        <circle class="node-circle" cx="250" cy="190" r="24" stroke="#4cc98a" style="color: #4cc98a"
+                onmouseenter="highlightAgent('beta')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="250" y="190" style="color: #4cc98a" fill="#4cc98a">Β</text>
+        <text class="node-name" x="250" y="226">ANALYST</text>
+      </g>
+
+      <g class="node" data-agent="zeta">
+        <circle class="node-circle" cx="180" cy="400" r="24" stroke="#4c8ac9" style="color: #4c8ac9"
+                onmouseenter="highlightAgent('zeta')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="180" y="400" style="color: #4c8ac9" fill="#4c8ac9">Ζ</text>
+        <text class="node-name" x="180" y="436">MACRO</text>
+      </g>
+
+      <g class="node" data-agent="eta">
+        <circle class="node-circle" cx="80" cy="400" r="24" stroke="#c94c8a" style="color: #c94c8a"
+                onmouseenter="highlightAgent('eta')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="80" y="400" style="color: #c94c8a" fill="#c94c8a">Η</text>
+        <text class="node-name" x="80" y="436">SENTIMENT</text>
+      </g>
+
+      <g class="node" data-agent="gamma">
+        <circle class="node-circle" cx="400" cy="310" r="28" stroke="#8a4cc9" style="color: #8a4cc9"
+                onmouseenter="highlightAgent('gamma')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="400" y="310" style="color: #8a4cc9" fill="#8a4cc9">Γ</text>
+        <text class="node-name" x="400" y="350">STRATEGIST</text>
+      </g>
+
+      <g class="node" data-agent="theta">
+        <circle class="node-circle" cx="520" cy="400" r="24" stroke="#4cc9c9" style="color: #4cc9c9"
+                onmouseenter="highlightAgent('theta')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="520" y="400" style="color: #4cc9c9" fill="#4cc9c9">Θ</text>
+        <text class="node-name" x="520" y="436">ALLOCATOR</text>
+      </g>
+
+      <g class="node" data-agent="delta">
+        <circle class="node-circle" cx="580" cy="220" r="26" stroke="#c94c4c" style="color: #c94c4c"
+                onmouseenter="highlightAgent('delta')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="580" y="220" style="color: #c94c4c" fill="#c94c4c">Δ</text>
+        <text class="node-name" x="580" y="258">RISK GATE</text>
+      </g>
+
+      <g class="node" data-agent="epsilon">
+        <circle class="node-circle" cx="700" cy="310" r="24" stroke="#c97a4c" style="color: #c97a4c"
+                onmouseenter="highlightAgent('epsilon')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="700" y="310" style="color: #c97a4c" fill="#c97a4c">Ε</text>
+        <text class="node-name" x="700" y="346">BACKTEST</text>
+      </g>
+
+      <g class="node" data-agent="iota">
+        <circle class="node-circle" cx="700" cy="460" r="22" stroke="#e4c76b" style="color: #e4c76b"
+                onmouseenter="highlightAgent('iota')" onmouseleave="clearHighlight()"/>
+        <text class="node-label" x="700" y="460" style="color: #e4c76b" fill="#e4c76b">Ι</text>
+        <text class="node-name" x="700" y="494">AUDITOR</text>
+      </g>
+
+      <!-- Central hint -->
+      <text x="400" y="535" font-family="JetBrains Mono, monospace" font-size="7" fill="#5a5750"
+            text-anchor="middle" letter-spacing="2" class="network-hint"
+            data-en="HOVER AN AGENT TO SEE ITS CONNECTIONS" data-it="PASSA SOPRA UN AGENTE PER VEDERE LE CONNESSIONI">HOVER AN AGENT TO SEE ITS CONNECTIONS</text>
+    </svg>
+  </div>
+
+  <!-- Legend -->
+  <div class="event-legend animate-in">
+    <div class="event-item">
+      <div class="event-line-solid"></div>
+      <span class="event-label" data-en="Direct communication" data-it="Comunicazione diretta">Direct communication</span>
+    </div>
+    <div class="event-item">
+      <div class="event-line-dashed"></div>
+      <span class="event-label" data-en="Feedback / Override loop" data-it="Feedback / Ciclo di override">Feedback / Override loop</span>
+    </div>
+    <div class="event-item">
+      <span class="event-label" style="color: #fff;">◆</span>
+      <span class="event-label" data-en="Founder = human kill switch" data-it="Founder = kill switch umano">Founder = human kill switch</span>
+    </div>
+    <div class="event-item">
+      <span class="event-label" style="color: #fff;">Ω</span>
+      <span class="event-label" data-en="CEO = AI orchestrator (connects to all)" data-it="CEO = orchestratore AI (connesso a tutti)">CEO = AI orchestrator (connects to all)</span>
+    </div>
+  </div>
+
+  <!-- Feedback Loops -->
+  <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--text-primary); margin-top: 2.5rem; margin-bottom: 0.5rem;" class="animate-in"
+      data-en="Key Feedback Loops" data-it="Cicli di Feedback Chiave"></h3>
+  <p style="color: var(--text-dim); font-size: 0.8rem; margin-bottom: 1rem;" class="animate-in"
+     data-en="When an error or change is detected at any point, the system self-corrects — not by restarting, but by propagating corrections to the agents that need to recalculate."
+     data-it="Quando un errore o cambiamento viene rilevato in qualsiasi punto, il sistema si auto-corregge — non ripartendo da zero, ma propagando correzioni agli agenti che devono ricalcolare."></p>
+
+  <div class="loops-grid animate-in">
+    <div class="loop-card">
+      <div class="loop-trigger" data-en="Trigger: Delta veto" data-it="Trigger: Veto di Delta">Trigger: Delta veto</div>
+      <div class="loop-name" data-en="Rejection Cascade" data-it="Cascata di Rifiuto">Rejection Cascade</div>
+      <div class="loop-desc" data-en="Delta blocks a trade with specific reasoning. Alpha and Beta receive the objection and can revise their thesis, propose alternatives, or challenge Delta's risk model." data-it="Delta blocca un trade con motivazione specifica. Alpha e Beta ricevono l'obiezione e possono rivedere la loro tesi, proporre alternative, o contestare il modello di rischio di Delta."></div>
+      <div class="loop-flow">Δ → Α + Β → Γ → Θ → Δ (re-evaluate)</div>
+    </div>
+
+    <div class="loop-card">
+      <div class="loop-trigger" data-en="Trigger: Macro shift" data-it="Trigger: Cambio macro">Trigger: Macro shift</div>
+      <div class="loop-name" data-en="Regime Change Alert" data-it="Alert Cambio di Regime">Regime Change Alert</div>
+      <div class="loop-desc" data-en="Zeta detects a macro regime change (rate hike, recession signal). All agents receive the alert simultaneously and recalibrate — Gamma adjusts strategy, Theta rebalances, Delta tightens limits." data-it="Zeta rileva un cambio di regime macro (rialzo tassi, segnale recessione). Tutti gli agenti ricevono l'alert simultaneamente e si ricalibrino — Gamma aggiusta la strategia, Theta ribilancia, Delta stringe i limiti."></div>
+      <div class="loop-flow">Ζ → [Α, Β, Γ, Θ, Δ] parallel</div>
+    </div>
+
+    <div class="loop-card">
+      <div class="loop-trigger" data-en="Trigger: Backtest failure" data-it="Trigger: Fallimento backtest">Trigger: Backtest failure</div>
+      <div class="loop-name" data-en="Strategy Revision" data-it="Revisione Strategica">Strategy Revision</div>
+      <div class="loop-desc" data-en="Epsilon backtests the current strategy against a stress scenario and it fails. Gamma receives the results and must revise. Theta recalculates allocations. The cycle repeats until the strategy passes." data-it="Epsilon testa la strategia corrente su uno scenario di stress e fallisce. Gamma riceve i risultati e deve rivedere. Theta ricalcola le allocazioni. Il ciclo si ripete finché la strategia non passa."></div>
+      <div class="loop-flow">Ε → Γ → Θ → Δ → Ε (loop until pass)</div>
+    </div>
+
+    <div class="loop-card">
+      <div class="loop-trigger" data-en="Trigger: Sentiment divergence" data-it="Trigger: Divergenza sentiment">Trigger: Sentiment divergence</div>
+      <div class="loop-name" data-en="Narrative Challenge" data-it="Sfida alla Narrativa">Narrative Challenge</div>
+      <div class="loop-desc" data-en="Eta detects that market sentiment contradicts Beta's fundamental thesis. Both agents debate — if unresolved, Gamma mediates and Delta adjusts risk accordingly." data-it="Eta rileva che il sentiment di mercato contraddice la tesi fondamentale di Beta. I due agenti dibattono — se irrisolto, Gamma media e Delta aggiusta il rischio di conseguenza."></div>
+      <div class="loop-flow">Η ⇌ Β → Γ (mediate) → Δ (adjust)</div>
+    </div>
+
+    <div class="loop-card">
+      <div class="loop-trigger" data-en="Trigger: Drawdown threshold" data-it="Trigger: Soglia drawdown">Trigger: Drawdown threshold</div>
+      <div class="loop-name" data-en="Emergency Rebalancing" data-it="Ribilanciamento d'Emergenza">Emergency Rebalancing</div>
+      <div class="loop-desc" data-en="Portfolio drawdown exceeds a limit. Delta triggers emergency mode — Theta proposes immediate rebalancing, Gamma reassesses the entire strategy, all agents halt new proposals until resolved." data-it="Il drawdown del portafoglio supera un limite. Delta attiva la modalità emergenza — Theta propone un ribilanciamento immediato, Gamma rivaluta l'intera strategia, tutti gli agenti bloccano le nuove proposte fino a risoluzione."></div>
+      <div class="loop-flow">Δ → HALT all → Θ + Γ → Δ (release)</div>
+    </div>
+
+    <div class="loop-card">
+      <div class="loop-trigger" data-en="Trigger: Audit anomaly" data-it="Trigger: Anomalia audit">Trigger: Audit anomaly</div>
+      <div class="loop-name" data-en="Self-Correction" data-it="Auto-Correzione">Self-Correction</div>
+      <div class="loop-desc" data-en="Iota detects a pattern of bad decisions from a specific agent (e.g. Alpha's picks keep failing). The agent's confidence weight is reduced, and Gamma compensates by relying more on other signals." data-it="Iota rileva un pattern di decisioni errate da un agente specifico (es. i pick di Alpha continuano a fallire). Il peso di fiducia dell'agente viene ridotto, e Gamma compensa affidandosi di più ad altri segnali."></div>
+      <div class="loop-flow">Ι → adjust weight(Α) → Γ (recalibrate)</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: REPORTS -->
+<section class="section">
+  <div class="section-header animate-in">
+    <span class="section-number">04</span>
+    <h2 class="section-title" data-en="Auto-Generated Reports" data-it="Report Auto-Generati"></h2>
+  </div>
+
+  <div class="animate-in" style="overflow-x: auto;">
+    <table class="reports-table">
+      <thead>
+        <tr>
+          <th data-en="Report" data-it="Report">Report</th>
+          <th data-en="Frequency" data-it="Frequenza">Frequency</th>
+          <th data-en="Produced by" data-it="Prodotto da">Produced by</th>
+          <th data-en="Content" data-it="Contenuto">Content</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="report-name">Morning Briefing</span></td>
+          <td><span class="freq-badge freq-daily" data-en="Daily" data-it="Giornaliero">Daily</span></td>
+          <td>Ζ Zeta + Η Eta</td>
+          <td data-en="Macro overview, sentiment snapshot, key events, risk flags for the day" data-it="Panoramica macro, snapshot sentiment, eventi chiave, flag di rischio per la giornata"></td>
+        </tr>
+        <tr>
+          <td><span class="report-name">Investment Memo</span></td>
+          <td><span class="freq-badge freq-event" data-en="Per proposal" data-it="Per proposta">Per proposal</span></td>
+          <td>Α Alpha + Β Beta</td>
+          <td data-en="Investment thesis, fundamental data, target price, risk factors, conviction score" data-it="Tesi d'investimento, dati fondamentali, target price, fattori di rischio, punteggio di convinzione"></td>
+        </tr>
+        <tr>
+          <td><span class="report-name">Risk Assessment</span></td>
+          <td><span class="freq-badge freq-event" data-en="Per proposal" data-it="Per proposta">Per proposal</span></td>
+          <td>Δ Delta</td>
+          <td data-en="Exposure analysis, correlation check, stress scenarios, approval/rejection with reasoning" data-it="Analisi esposizione, verifica correlazioni, scenari di stress, approvazione/rifiuto con motivazione"></td>
+        </tr>
+        <tr>
+          <td><span class="report-name" data-en="Weekly Portfolio Review" data-it="Review Settimanale Portafoglio">Weekly Portfolio Review</span></td>
+          <td><span class="freq-badge freq-weekly" data-en="Weekly" data-it="Settimanale">Weekly</span></td>
+          <td>Θ Theta + Ι Iota</td>
+          <td data-en="Performance attribution, allocation drift, rebalancing actions, agent scorecards" data-it="Attribuzione performance, derive allocative, azioni di ribilanciamento, scorecard agenti"></td>
+        </tr>
+        <tr>
+          <td><span class="report-name" data-en="Monthly Performance" data-it="Performance Mensile">Monthly Performance</span></td>
+          <td><span class="freq-badge freq-monthly" data-en="Monthly" data-it="Mensile">Monthly</span></td>
+          <td>Ι Iota</td>
+          <td data-en="Full P&L, benchmark comparison, risk metrics evolution, best/worst decisions, audit summary" data-it="P&L completo, confronto benchmark, evoluzione metriche di rischio, migliori/peggiori decisioni, sommario audit"></td>
+        </tr>
+        <tr>
+          <td><span class="report-name" data-en="Quarterly Strategy Review" data-it="Review Strategica Trimestrale">Quarterly Strategy Review</span></td>
+          <td><span class="freq-badge freq-quarterly" data-en="Quarterly" data-it="Trimestrale">Quarterly</span></td>
+          <td>Γ Gamma</td>
+          <td data-en="Strategy evaluation, outlook revision, lessons learned, next quarter thesis, agent self-assessment" data-it="Valutazione strategia, revisione outlook, lezioni apprese, tesi prossimo trimestre, auto-valutazione agenti"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 05: MEETINGS -->
+<section class="section">
+  <div class="section-header animate-in">
+    <span class="section-number">05</span>
+    <h2 class="section-title" data-en="Autonomous Meetings" data-it="Riunioni Autonome"></h2>
+  </div>
+
+  <div class="meetings-grid animate-in">
+
+    <div class="meeting-card" onclick="toggleMeeting(this)">
+      <div class="meeting-freq" data-en="Every morning" data-it="Ogni mattina">Every morning</div>
+      <div class="meeting-name">Daily Standup</div>
+      <div class="meeting-desc" data-en="Quick briefing — Zeta reports macro conditions, Eta adds sentiment, Alpha proposes new picks if any. 5-minute simulated session." data-it="Briefing veloce — Zeta riporta le condizioni macro, Eta aggiunge il sentiment, Alpha propone nuovi pick se ce ne sono. Sessione simulata di 5 minuti."></div>
+      <div class="meeting-participants">
+        <span class="participant-tag">Ζ Zeta</span>
+        <span class="participant-tag">Η Eta</span>
+        <span class="participant-tag">Α Alpha</span>
+      </div>
+      <div class="meeting-output">
+        <div class="output-section">
+          <div class="output-label">Output</div>
+          <div class="output-text" data-en="Summary brief, action items, market regime status, new pick alerts" data-it="Riassunto breve, azioni da intraprendere, stato regime di mercato, alert su nuovi pick"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meeting-card" onclick="toggleMeeting(this)">
+      <div class="meeting-freq" data-en="Triggered by new proposal" data-it="Attivato da nuova proposta">Triggered by new proposal</div>
+      <div class="meeting-name">Investment Committee</div>
+      <div class="meeting-desc" data-en="Full deliberation on a new investment. Every agent presents their perspective. Delta has final veto. Vote recorded with reasoning." data-it="Deliberazione completa su un nuovo investimento. Ogni agente presenta la propria prospettiva. Delta ha il veto finale. Voto registrato con motivazione."></div>
+      <div class="meeting-participants">
+        <span class="participant-tag">Α Alpha</span>
+        <span class="participant-tag">Β Beta</span>
+        <span class="participant-tag">Ζ Zeta</span>
+        <span class="participant-tag">Η Eta</span>
+        <span class="participant-tag">Γ Gamma</span>
+        <span class="participant-tag">Θ Theta</span>
+        <span class="participant-tag">Δ Delta</span>
+        <span class="participant-tag">Ι Iota</span>
+      </div>
+      <div class="meeting-output">
+        <div class="output-section">
+          <div class="output-label">Output</div>
+          <div class="output-text" data-en="Full minutes: each agent's vote, objections, rebuttals, final decision (approved / rejected / deferred), position sizing if approved" data-it="Verbale completo: voto di ogni agente, obiezioni, repliche, decisione finale (approvato / respinto / rinviato), sizing posizione se approvato"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meeting-card" onclick="toggleMeeting(this)">
+      <div class="meeting-freq" data-en="Triggered by risk alert" data-it="Attivato da alert di rischio">Triggered by risk alert</div>
+      <div class="meeting-name">Risk Committee</div>
+      <div class="meeting-desc" data-en="Emergency session when Delta detects excessive drawdown, concentration risk, or macro shock. All agents propose corrective actions." data-it="Sessione d'emergenza quando Delta rileva drawdown eccessivo, rischio concentrazione o shock macro. Tutti gli agenti propongono azioni correttive."></div>
+      <div class="meeting-participants">
+        <span class="participant-tag">Δ Delta</span>
+        <span class="participant-tag">Γ Gamma</span>
+        <span class="participant-tag">Θ Theta</span>
+        <span class="participant-tag">Ζ Zeta</span>
+        <span class="participant-tag">Ι Iota</span>
+      </div>
+      <div class="meeting-output">
+        <div class="output-section">
+          <div class="output-label">Output</div>
+          <div class="output-text" data-en="Alert report, proposed actions, execution timeline, post-action review schedule" data-it="Report di alert, azioni proposte, timeline esecuzione, calendario revisione post-azione"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meeting-card" onclick="toggleMeeting(this)">
+      <div class="meeting-freq" data-en="Every 3 months" data-it="Ogni 3 mesi">Every 3 months</div>
+      <div class="meeting-name">Quarterly Board Meeting</div>
+      <div class="meeting-desc" data-en="Complete performance review. Gamma presents strategy, Iota the audit report. Every agent self-evaluates. Strategic direction set for next quarter." data-it="Revisione completa delle performance. Gamma presenta la strategia, Iota il report di audit. Ogni agente si auto-valuta. Direzione strategica impostata per il prossimo trimestre."></div>
+      <div class="meeting-participants">
+        <span class="participant-tag" data-en="All 9 agents" data-it="Tutti i 9 agenti">All 9 agents</span>
+      </div>
+      <div class="meeting-output">
+        <div class="output-section">
+          <div class="output-label">Output</div>
+          <div class="output-text" data-en="Board minutes with KPIs, lessons learned, strategy adjustments, agent performance rankings, next quarter outlook" data-it="Verbale del board con KPI, lezioni apprese, aggiustamenti strategia, ranking performance agenti, outlook prossimo trimestre"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 06: DASHBOARD -->
+<section class="section">
+  <div class="section-header animate-in">
+    <span class="section-number">06</span>
+    <h2 class="section-title" data-en="Dashboard Architecture" data-it="Architettura Dashboard"></h2>
+  </div>
+
+  <div class="dashboard-preview animate-in">
+    <div class="dash-toolbar">
+      <button class="dash-tab active" onclick="switchDash(this, 'dash-home')">Home</button>
+      <button class="dash-tab" onclick="switchDash(this, 'dash-agents')" data-en="Agents" data-it="Agenti">Agents</button>
+      <button class="dash-tab" onclick="switchDash(this, 'dash-reports')">Reports</button>
+      <button class="dash-tab" onclick="switchDash(this, 'dash-meetings')" data-en="Meeting Room" data-it="Sala Riunioni">Meeting Room</button>
+      <button class="dash-tab" onclick="switchDash(this, 'dash-backtest')">Backtest Lab</button>
+      <button class="dash-tab" onclick="switchDash(this, 'dash-audit')">Audit Trail</button>
+    </div>
+    <div class="dash-content">
+
+      <div id="dash-home" class="dash-panel active">
+        <div class="dash-stat-row">
+          <div class="dash-stat">
+            <div class="dash-stat-value">+14.7%</div>
+            <div class="dash-stat-label" data-en="Total Yield" data-it="Rendimento Totale">Total Yield</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-value">12</div>
+            <div class="dash-stat-label" data-en="Active Positions" data-it="Posizioni Attive">Active Positions</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-value">1.42</div>
+            <div class="dash-stat-label">Sharpe Ratio</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-value">-4.2%</div>
+            <div class="dash-stat-label">Max Drawdown</div>
+          </div>
+        </div>
+        <div class="yield-chart">
+          <canvas id="yieldCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="dash-agents" class="dash-panel">
+        <div class="dash-stat-row">
+          <div class="dash-stat">
+            <div class="dash-stat-value" style="color: #4cc98a;">9/9</div>
+            <div class="dash-stat-label" data-en="Agents Online" data-it="Agenti Online">Agents Online</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-value">Α</div>
+            <div class="dash-stat-label" data-en="Top Performer" data-it="Miglior Performance">Top Performer</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-value">78%</div>
+            <div class="dash-stat-label" data-en="Avg Accuracy" data-it="Precisione Media">Avg Accuracy</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-value">3</div>
+            <div class="dash-stat-label" data-en="Delta Vetoes" data-it="Veti di Delta">Delta Vetoes</div>
+          </div>
+        </div>
+        <p style="color: var(--text-dim); font-size: 0.8rem; font-style: italic;" data-en="Each agent has a full profile page with historical performance curves, decision log, and track record." data-it="Ogni agente ha una pagina profilo completa con curve storiche di performance, log decisioni e track record."></p>
+      </div>
+
+      <div id="dash-reports" class="dash-panel">
+        <p style="color: var(--text-dim); font-size: 0.8rem; font-style: italic;" data-en="Library of all auto-generated reports — filterable by type, date, and agent. Each report is a full HTML document with professional layout." data-it="Libreria di tutti i report auto-generati — filtrabile per tipo, data e agente. Ogni report è un documento HTML completo con layout professionale."></p>
+      </div>
+
+      <div id="dash-meetings" class="dash-panel">
+        <p style="color: var(--text-dim); font-size: 0.8rem; font-style: italic;" data-en="Chronological meeting history with full minutes. Read the debates, see who voted what, understand the reasoning chain behind every decision." data-it="Cronologia delle riunioni con verbali completi. Leggi i dibattiti, vedi chi ha votato cosa, comprendi la catena di ragionamento dietro ogni decisione."></p>
+      </div>
+
+      <div id="dash-backtest" class="dash-panel">
+        <p style="color: var(--text-dim); font-size: 0.8rem; font-style: italic;" data-en="Select a historical period (2008 crash, COVID 2020, 2021 bull run) or define custom scenarios. Watch the agents react in real-time simulation." data-it="Seleziona un periodo storico (crash 2008, COVID 2020, bull run 2021) o definisci scenari personalizzati. Guarda gli agenti reagire in simulazione real-time."></p>
+      </div>
+
+      <div id="dash-audit" class="dash-panel">
+        <p style="color: var(--text-dim); font-size: 0.8rem; font-style: italic;" data-en="Complete decision trace: who proposed, who analyzed, who approved, what happened. Full transparency. Every reasoning step is recorded by Iota." data-it="Traccia decisionale completa: chi ha proposto, chi ha analizzato, chi ha approvato, cosa è successo. Totale trasparenza. Ogni passaggio logico è registrato da Iota."></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 07: TECH STACK -->
+<section class="section">
+  <div class="section-header animate-in">
+    <span class="section-number">07</span>
+    <h2 class="section-title" data-en="Technical Stack" data-it="Stack Tecnico"></h2>
+  </div>
+
+  <div class="stack-grid animate-in">
+    <div class="stack-item">
+      <span class="stack-icon">λ</span>
+      <div>
+        <div class="stack-name">Python</div>
+        <div class="stack-note" data-en="Core engine" data-it="Motore centrale">Core engine</div>
+      </div>
+    </div>
+    <div class="stack-item">
+      <span class="stack-icon">◈</span>
+      <div>
+        <div class="stack-name">Claude API</div>
+        <div class="stack-note" data-en="Agent reasoning" data-it="Ragionamento agenti">Agent reasoning</div>
+      </div>
+    </div>
+    <div class="stack-item">
+      <span class="stack-icon">↗</span>
+      <div>
+        <div class="stack-name">yfinance</div>
+        <div class="stack-note" data-en="Market data (free)" data-it="Dati di mercato (gratis)">Market data (free)</div>
+      </div>
+    </div>
+    <div class="stack-item">
+      <span class="stack-icon">▤</span>
+      <div>
+        <div class="stack-name">HTML / JS</div>
+        <div class="stack-note">Dashboard</div>
+      </div>
+    </div>
+    <div class="stack-item">
+      <span class="stack-icon">◉</span>
+      <div>
+        <div class="stack-name">GitHub Pages</div>
+        <div class="stack-note" data-en="Free hosting" data-it="Hosting gratuito">Free hosting</div>
+      </div>
+    </div>
+    <div class="stack-item">
+      <span class="stack-icon">{ }</span>
+      <div>
+        <div class="stack-name">JSON</div>
+        <div class="stack-note" data-en="State & history" data-it="Stato e storico">State & history</div>
+      </div>
+    </div>
+    <div class="stack-item">
+      <span class="stack-icon">☁</span>
+      <div>
+        <div class="stack-name">NewsAPI</div>
+        <div class="stack-note" data-en="News feed (free tier)" data-it="Feed notizie (tier gratuito)">News feed (free tier)</div>
+      </div>
+    </div>
+    <div class="stack-item">
+      <span class="stack-icon">∞</span>
+      <div>
+        <div class="stack-name">Open Source</div>
+        <div class="stack-note" data-en="MIT License" data-it="Licenza MIT">MIT License</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-lambda">λ</div>
+  <div class="footer-text">FORENSICS — AI Investment Firm Architecture</div>
+  <div class="footer-text" style="margin-top: 0.3rem; color: var(--text-dim);">© 2026 λ Forensics — @alex_lamports</div>
+</footer>
+
+<script>
+// ========== LANGUAGE TOGGLE ==========
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  document.querySelectorAll('[data-en][data-it]').forEach(el => {
+    el.textContent = el.getAttribute(`data-${lang}`);
+  });
+}
+
+// ========== NETWORK GRAPH ==========
+function highlightAgent(agentId) {
+  const svg = document.getElementById('networkGraph');
+  svg.classList.add('agent-hover');
+
+  // Special: founder highlights omega + all omega connections
+  const effectiveId = agentId === 'founder' ? 'omega' : agentId;
+  const includeFounder = agentId === 'founder' || agentId === 'omega';
+
+  // Highlight connected edges
+  svg.querySelectorAll('.edge, .edge-feedback').forEach(edge => {
+    const agents = edge.dataset.agents ? edge.dataset.agents.split(',') : [];
+    if (agents.includes(effectiveId)) {
+      edge.classList.add('highlight');
+    }
+  });
+
+  // Find connected agents
+  const connected = new Set([agentId]);
+  if (includeFounder) { connected.add('founder'); connected.add('omega'); }
+  svg.querySelectorAll('.edge.highlight, .edge-feedback.highlight').forEach(edge => {
+    if (edge.dataset.agents) edge.dataset.agents.split(',').forEach(a => connected.add(a));
+  });
+
+  // Highlight connected nodes
+  svg.querySelectorAll('.node-circle').forEach(circle => {
+    const node = circle.closest('.node') || circle.parentElement;
+    if (node && connected.has(node.dataset.agent)) {
+      circle.classList.add('highlight');
+    }
+  });
+
+  // Dim labels of non-connected nodes
+  svg.querySelectorAll('.node').forEach(node => {
+    if (!connected.has(node.dataset.agent)) {
+      node.querySelectorAll('.node-label, .node-name').forEach(el => el.classList.add('dimmed'));
+    }
+  });
+}
+
+function clearHighlight() {
+  const svg = document.getElementById('networkGraph');
+  svg.classList.remove('agent-hover');
+  svg.querySelectorAll('.highlight').forEach(el => el.classList.remove('highlight'));
+  svg.querySelectorAll('.dimmed').forEach(el => el.classList.remove('dimmed'));
+}
+
+// ========== AGENT CARDS ==========
+function toggleAgent(card) {
+  const wasExpanded = card.classList.contains('expanded');
+  document.querySelectorAll('.agent-card.expanded').forEach(c => c.classList.remove('expanded'));
+  if (!wasExpanded) card.classList.add('expanded');
+}
+
+// ========== MEETING CARDS ==========
+function toggleMeeting(card) {
+  const wasExpanded = card.classList.contains('expanded');
+  document.querySelectorAll('.meeting-card.expanded').forEach(c => c.classList.remove('expanded'));
+  if (!wasExpanded) card.classList.add('expanded');
+}
+
+// ========== DASHBOARD TABS ==========
+function switchDash(btn, panelId) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ========== YIELD CHART (decorative) ==========
+function drawYieldChart() {
+  const canvas = document.getElementById('yieldCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+  const w = rect.width;
+  const h = rect.height;
+
+  // Generate fake yield curve
+  const points = 60;
+  const data = [];
+  let val = 0;
+  for (let i = 0; i < points; i++) {
+    val += (Math.random() - 0.42) * 1.5;
+    data.push(val);
+  }
+
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const range = max - min || 1;
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(42, 42, 53, 0.5)';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i < 4; i++) {
+    const y = (h / 4) * i + 15;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+
+  // Area fill
+  const gradient = ctx.createLinearGradient(0, 0, 0, h);
+  gradient.addColorStop(0, 'rgba(201, 168, 76, 0.15)');
+  gradient.addColorStop(1, 'rgba(201, 168, 76, 0)');
+
+  ctx.beginPath();
+  ctx.moveTo(0, h);
+  data.forEach((v, i) => {
+    const x = (i / (points - 1)) * w;
+    const y = h - 15 - ((v - min) / range) * (h - 30);
+    if (i === 0) ctx.lineTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.lineTo(w, h);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
+
+  // Line
+  ctx.beginPath();
+  data.forEach((v, i) => {
+    const x = (i / (points - 1)) * w;
+    const y = h - 15 - ((v - min) / range) * (h - 30);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = '#c9a84c';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // End dot
+  const lastX = w;
+  const lastY = h - 15 - ((data[data.length - 1] - min) / range) * (h - 30);
+  ctx.beginPath();
+  ctx.arc(lastX - 2, lastY, 3, 0, Math.PI * 2);
+  ctx.fillStyle = '#c9a84c';
+  ctx.fill();
+}
+
+// Init
+window.addEventListener('load', () => {
+  drawYieldChart();
+  setLang('en');
+});
+window.addEventListener('resize', drawYieldChart);
+
+// Intersection Observer for animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.animate-in').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>

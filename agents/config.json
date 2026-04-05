@@ -1,0 +1,39 @@
+{
+  "firm_name": "λ Forensics — AI Investment Firm",
+  "version": "0.1.0",
+  
+  "api_keys": {
+    "fred": "YOUR_FRED_API_KEY_HERE",
+    "alpha_vantage": "",
+    "newsapi": "",
+    "finnhub": "",
+    "coingecko": ""
+  },
+
+  "portfolio": {
+    "initial_cash": 100000,
+    "currency": "USD"
+  },
+
+  "assets": {
+    "stocks": [
+      "NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "AMD",
+      "AVGO", "CRM", "NFLX", "JPM", "V", "UNH", "LLY", "MA", "PG",
+      "JNJ", "XOM", "COST"
+    ],
+    "crypto": [
+      "BTC-USD", "ETH-USD", "SOL-USD", "BNB-USD", "XRP-USD",
+      "ADA-USD", "AVAX-USD", "DOT-USD", "LINK-USD", "MATIC-USD",
+      "UNI-USD", "AAVE-USD", "MKR-USD", "LDO-USD", "JUP-USD"
+    ],
+    "benchmarks": [
+      "^GSPC", "^IXIC", "^VIX", "GC=F", "DX-Y.NYB"
+    ]
+  },
+
+  "notes": {
+    "fred_key": "Get free at https://fred.stlouisfed.org/docs/api/api_key.html",
+    "coingecko": "Demo key free at https://www.coingecko.com/en/api",
+    "finnhub": "Free key at https://finnhub.io/"
+  }
+}
